@@ -1,0 +1,30 @@
+version: "3.3"
+services:
+  template_api:
+    container_name: template_api
+    build:
+      context: .
+      dockerfile: ./Dockerfile.dev
+    restart: always
+    ports:
+      - 3006:3000
+    volumes:
+      - /home/$USER/.ssh:/root/.ssh
+      - ./:/usr/src/app
+    networks:
+      environment_bpseg_network:
+        ipv4_address: 172.24.0.25
+  redis_template_api:
+    container_name: redis_template_api
+    build:
+      context: .
+      dockerfile: ./docker/redis/Dockerfile
+    restart: always
+    ports:
+      - 6381:6379
+    networks:
+      environment_bpseg_network:
+        ipv4_address: 172.24.0.26
+networks:
+  environment_bpseg_network:
+    external: true
